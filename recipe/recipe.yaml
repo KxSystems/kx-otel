@@ -1,0 +1,38 @@
+# The conda package q-kx-otel: the kx.otel module, installed where a conda environment's module root
+# expects it (lib/q/mod/kx/otel). Pure q, so noarch: one build serves every platform.
+#
+#   rattler-build build -r public/recipe -c conda-forge
+#
+# No activation scripts and no QPATH: point QPATH at $CONDA_PREFIX/lib/q/mod yourself, as for every module.
+# kx.kurl is optional: without it exports fall back to synchronous .Q.hp, with a warning, so it's not a run dependency.
+context:
+  version: ${{ env.get("PKG_VERSION", default="0.0.0") }}
+
+package:
+  name: q-kx-otel
+  version: ${{ version }}
+
+source:
+  - path: ..
+
+build:
+  number: 0
+  noarch: generic
+  script:
+    - mkdir -p "${PREFIX}/lib/q/mod/kx/otel"
+    - cp kx/otel/*.q "${PREFIX}/lib/q/mod/kx/otel/"
+    - cp LICENSE "${PREFIX}/lib/q/mod/kx/otel/LICENSE"
+
+tests:
+  - script:
+      - test -f "${PREFIX}/lib/q/mod/kx/otel/init.q"
+
+about:
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: "kx.otel: OpenTelemetry-compatible distributed tracing for KDB-X"
+  description: |
+    kx.otel traces a q/kdb+ process mesh: feedhandler, tickerplant, RDB/HDB, gateway and client. It exports
+    spans as OTLP/HTTP JSON to any OTel backend, and adds no per-message cost to the tick path while tracing is off.
+  homepage: https://github.com/KxSystems/kx-otel
+  repository: https://github.com/KxSystems/kx-otel

@@ -1,0 +1,28 @@
+# The catalog entry: KX's module index reads this file from the GitHub root to list the module on the
+# developer centre. The dev repo's check:module-yml holds it to the recipe; set source.version when you
+# stamp the CHANGELOG for a release.
+name: q-kx-otel
+description: >-
+  OpenTelemetry-compatible distributed tracing for a q/kdb+ process mesh: spans exported as OTLP/HTTP JSON
+  to any OTel backend.
+homepage: https://github.com/KxSystems/kx-otel/tree/main/docs
+namespace: kx.otel
+
+source:
+  repo: https://github.com/KxSystems/kx-otel
+  version: 0.2.0
+  path: .
+
+license: Apache-2.0
+
+maintainers:
+  - github: KxSystems
+
+platforms:
+  - linux
+  - linux-arm
+  - mac
+  - mac-arm
+
+compatibility:
+  kdbx: ">=5.0.0"
